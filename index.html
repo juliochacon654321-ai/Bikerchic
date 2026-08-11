@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BikerChic — accesorios, equipamiento y repuestos para motoristas.">
+  <title>BikerChic | Moto Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">✨ Envío gratis en pedidos seleccionados · Compra segura · Atención por WhatsApp</div>
+
+  <header class="header">
+    <a class="logo" href="#"><span>BIKER</span>CHIC</a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+    <button class="cart-btn" id="openCart" aria-label="Abrir carrito">🛍️ <span>Carrito</span><b id="cartCount">0</b></button>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">RIDE · STYLE · FREEDOM</p>
+        <h1>Tu estilo.<br><em>Tu moto.</em><br>Tu camino.</h1>
+        <p>Accesorios, protección, ropa y repuestos para quienes viven la carretera. Una colección pensada especialmente para motoristas que quieren rodar con personalidad.</p>
+        <a class="primary-btn" href="#productos">Comprar ahora <span>→</span></a>
+      </div>
+      <div class="hero-art">
+        <div class="circle"></div>
+        <div class="helmet">🏍️</div>
+        <div class="floating-card">NUEVA<br><strong>COLECCIÓN</strong></div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div>🛡️ <strong>Compra segura</strong><small>Pago protegido</small></div>
+      <div>🚚 <strong>Envíos</strong><small>A toda Guatemala</small></div>
+      <div>💳 <strong>Pago con tarjeta</strong><small>Débito o crédito</small></div>
+      <div>💬 <strong>Atención</strong><small>Asesoría personalizada</small></div>
+    </section>
+
+    <section id="categorias" class="section">
+      <div class="section-head">
+        <div><p class="eyebrow">DESCUBRE</p><h2>Compra por categoría</h2></div>
+      </div>
+      <div class="categories">
+        <button data-category="Cascos">🪖<span>Cascos</span></button>
+        <button data-category="Ropa">🧥<span>Ropa</span></button>
+        <button data-category="Accesorios">👜<span>Accesorios</span></button>
+        <button data-category="Protección">🛡️<span>Protección</span></button>
+        <button data-category="Repuestos">⚙️<span>Repuestos</span></button>
+        <button data-category="Llantas">🛞<span>Llantas</span></button>
+        <button data-category="Lubricantes">🛢️<span>Lubricantes</span></button>
+        <button data-category="Herramientas">🔧<span>Herramientas</span></button>
+      </div>
+    </section>
+
+    <section id="productos" class="section products-section">
+      <div class="section-head products-head">
+        <div><p class="eyebrow">SHOP ONLINE</p><h2>Productos destacados</h2></div>
+        <div class="tools">
+          <input id="search" type="search" placeholder="Buscar producto...">
+          <select id="categoryFilter">
+            <option value="Todos">Todas las categorías</option>
+            <option>Cascos</option><option>Ropa</option><option>Accesorios</option>
+            <option>Protección</option><option>Repuestos</option><option>Llantas</option>
+            <option>Lubricantes</option><option>Herramientas</option>
+          </select>
+        </div>
+      </div>
+      <p class="notice">Los precios de demostración están calculados con un margen del <strong>5%</strong> sobre precios de referencia. Actualiza el catálogo y precios antes de publicar.</p>
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+
+    <section id="nosotros" class="about">
+      <div><p class="eyebrow">BIKERCHIC</p><h2>Más que accesorios.<br><em>Es tu forma de rodar.</em></h2></div>
+      <p>Una tienda digital juvenil, moderna y femenina sin dejar de ser para toda la comunidad motorista. El catálogo puede ampliarse con nuevos productos, tallas, colores, marcas e inventario.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div><a class="logo" href="#"><span>BIKER</span>CHIC</a><p>Tu estilo sobre dos ruedas.</p></div>
+    <div><strong>Compra</strong><a href="#productos">Productos</a><a href="#categorias">Categorías</a></div>
+    <div><strong>Ayuda</strong><a href="#">Envíos</a><a href="#">Devoluciones</a><a href="#">Contacto</a></div>
+    <div><strong>Pagos</strong><p>💳 Tarjeta de crédito/débito</p><p>🔒 Pago seguro</p></div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart">
+    <div class="cart-head"><h3>Tu carrito</h3><button id="closeCart">✕</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom">
+      <div class="total"><span>Total</span><strong id="cartTotal">Q0.00</strong></div>
+      <button class="primary-btn full" id="checkout">Continuar al pago →</button>
+      <p class="secure">🔒 Serás dirigido al enlace de pago configurado por BikerChic.</p>
+    </div>
+  </aside>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal">✕</button>
+      <p class="eyebrow">FINALIZAR COMPRA</p>
+      <h2>Datos del pedido</h2>
+      <form id="checkoutForm">
+        <input required id="customerName" placeholder="Nombre completo">
+        <input required id="customerPhone" placeholder="Teléfono / WhatsApp">
+        <input required type="email" id="customerEmail" placeholder="Correo electrónico">
+        <textarea required id="customerAddress" placeholder="Dirección de entrega"></textarea>
+        <button class="primary-btn full" type="submit">Ir al pago con tarjeta →</button>
+      </form>
+      <p class="payment-note">Configura tu enlace real de pago en <code>script.js</code>. Puedes usar el enlace de tu proveedor de pagos.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
